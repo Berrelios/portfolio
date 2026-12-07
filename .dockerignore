@@ -1,6 +1,6 @@
-frontend/node_modules
-frontend/dist
-frontend/.angular
-backend/target
-backend/data
+ecole/frontend/node_modules
+ecole/frontend/dist
+ecole/frontend/.angular
+ecole/backend/target
+ecole/backend/data
 .git

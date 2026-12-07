@@ -9,14 +9,14 @@ L'interface Angular et l'API Java peuvent tourner ensemble sur une seule adresse
 Deux terminaux :
 
 ```bash
-cd backend && mvn spring-boot:run
+cd ecole/backend && mvn spring-boot:run
 ```
 
 ```bash
-cd frontend && npx ng serve
+cd ecole/frontend && npx ng serve
 ```
 
-L'interface est sur http://127.0.0.1:4200. Les données locales sont dans `backend/data`.
+L'interface est sur http://127.0.0.1:4200. Les données locales sont dans `ecole/backend/data`.
 
 ## Mettre le projet en ligne
 
@@ -24,7 +24,7 @@ Construire l'archive qui contient l'interface et l'API :
 
 ```bash
 ./construire.sh
-java -jar backend/target/gestion-ecole-0.1.0.jar --spring.profiles.active=demo
+java -jar ecole/backend/target/gestion-ecole-0.1.0.jar --spring.profiles.active=demo
 ```
 
 Le profil `demo` recharge des élèves d'exemple à chaque démarrage et n'ouvre pas la console de la base. L'application répond alors sur http://127.0.0.1:8080.

@@ -1,8 +1,8 @@
-backend/target/
-backend/data/
-frontend/node_modules/
-frontend/dist/
-frontend/.angular/
+ecole/backend/target/
+ecole/backend/data/
+ecole/frontend/node_modules/
+ecole/frontend/dist/
+ecole/frontend/.angular/
 guichet/backend/target/
 guichet/backend/data/
 guichet/frontend/node_modules/

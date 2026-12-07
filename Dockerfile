@@ -1,14 +1,14 @@
 FROM node:22-bookworm AS frontend
 WORKDIR /app
-COPY frontend/package.json frontend/package-lock.json ./
+COPY ecole/frontend/package.json ecole/frontend/package-lock.json ./
 RUN npm ci
-COPY frontend/ .
+COPY ecole/frontend/ .
 RUN npx ng build --configuration=production
 
 FROM maven:3.9-eclipse-temurin-17 AS backend
 WORKDIR /app
-COPY backend/pom.xml .
-COPY backend/src ./src
+COPY ecole/backend/pom.xml .
+COPY ecole/backend/src ./src
 COPY --from=frontend /app/dist/frontend/browser ./frontend-dist
 RUN mkdir -p src/main/resources/static \
     && cp -r frontend-dist/. src/main/resources/static/ \
