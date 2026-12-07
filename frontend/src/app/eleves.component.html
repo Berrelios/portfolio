@@ -1,0 +1,65 @@
+<header class="page-head">
+  <div>
+    <h1>Élèves</h1>
+    <p class="lede">Recherchez un enfant ou filtrez par niveau.</p>
+  </div>
+  <a class="button" routerLink="/eleves/nouveau">Nouvel élève</a>
+</header>
+
+<div class="filters">
+  <input
+    type="search"
+    placeholder="Nom, prénom ou responsable"
+    [(ngModel)]="recherche"
+    (ngModelChange)="charger()"
+  />
+  <div class="chips">
+    <button class="chip" [class.active]="classeId === null" type="button" (click)="filtrer(null)">Toutes</button>
+    @for (classe of classes(); track classe.id) {
+      <button class="chip" [class.active]="classeId === classe.id" type="button" (click)="filtrer(classe.id)">
+        {{ classe.code }}
+      </button>
+    }
+  </div>
+</div>
+
+@if (erreur()) {
+  <p class="error">{{ erreur() }}</p>
+} @else if (eleves().length === 0) {
+  <p class="panel empty">Aucun élève ne correspond à cette recherche.</p>
+} @else {
+  <div class="panel table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Élève</th>
+          <th>Classe</th>
+          <th>Âge</th>
+          <th>Responsable</th>
+          <th>Téléphone</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (eleve of eleves(); track eleve.id) {
+          <tr>
+            <td>
+              <strong>{{ eleve.nom }} {{ eleve.prenom }}</strong>
+              <p class="muted">{{ sexe(eleve) }}</p>
+            </td>
+            <td><span class="badge {{ eleve.classeCode }}">{{ eleve.classeCode }}</span></td>
+            <td>{{ eleve.age }} ans</td>
+            <td>
+              {{ eleve.nomResponsable }}
+              <p class="muted">{{ eleve.lienResponsable }}</p>
+            </td>
+            <td>{{ eleve.telephoneResponsable }}</td>
+            <td class="row-actions">
+              <a class="button-ghost" [routerLink]="['/eleves', eleve.id]">Fiche</a>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}

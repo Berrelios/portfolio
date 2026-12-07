@@ -1,0 +1,22 @@
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="mark">G</div>
+      <div>
+        <small>Banque</small>
+        <strong>Guichet</strong>
+      </div>
+    </div>
+    <nav class="nav">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Tableau de bord</a>
+      <a routerLink="/clients" routerLinkActive="active">Clients</a>
+      <a routerLink="/guichet" routerLinkActive="active">Opérations</a>
+    </nav>
+    <footer>
+      <a class="retour" [href]="portfolioUrl">Retour au portfolio</a>
+    </footer>
+  </aside>
+  <main class="content">
+    <router-outlet />
+  </main>
+</div>

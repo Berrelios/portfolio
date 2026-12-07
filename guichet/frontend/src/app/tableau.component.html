@@ -1,0 +1,45 @@
+<header class="page-head">
+  <div>
+    <h1>Guichet</h1>
+    <p class="lede">Encours des comptes tenus au guichet.</p>
+  </div>
+  <a class="button" routerLink="/guichet">Nouvelle opération</a>
+</header>
+
+@if (tableau(); as vue) {
+  <section class="cards">
+    @for (type of vue.parType; track type.code) {
+      <article class="card">
+        <strong>{{ type.libelle }}</strong>
+        <p class="muted">{{ type.nombre }} compte{{ type.nombre > 1 ? 's' : '' }}</p>
+        <div class="count">{{ euros(type.encours) }}</div>
+      </article>
+    }
+  </section>
+  <section class="panel summary">
+    <div>
+      <h2>{{ euros(vue.encours) }}</h2>
+      <p class="muted">{{ vue.nombreClients }} clients · {{ vue.nombreComptes }} comptes</p>
+    </div>
+  </section>
+  <section class="panel table-wrap" style="margin-top: 16px">
+    <table>
+      <thead>
+        <tr><th>Dernières opérations</th><th>Compte</th><th>Montant</th></tr>
+      </thead>
+      <tbody>
+        @for (operation of vue.dernieresOperations; track operation.id) {
+          <tr>
+            <td>{{ libelleOperation(operation.type) }}<p class="muted">{{ operation.libelle }}</p></td>
+            <td>{{ operation.numeroCompte }}</td>
+            <td [class.credit]="operation.type === 'DEPOT' || operation.type === 'VIREMENT_RECU'" [class.debit]="operation.type === 'RETRAIT' || operation.type === 'VIREMENT_EMIS'">
+              {{ euros(operation.montant) }}
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </section>
+} @else if (erreur()) {
+  <p class="error">{{ erreur() }}</p>
+}

@@ -1,0 +1,6 @@
+{
+  "titre": "Direction d'école",
+  "resume": "Application web pour un directeur d'école primaire : effectifs, fiches élèves et classes du CP au CM2.",
+  "technologies": ["Java 17", "Spring Boot", "Angular"],
+  "categorie": "Application web"
+}

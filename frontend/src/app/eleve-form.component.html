@@ -1,0 +1,106 @@
+<header class="page-head">
+  <div>
+    <h1>{{ titre() }}</h1>
+    <p class="lede">Identité, classe et responsable légal.</p>
+  </div>
+  <a class="button-ghost" routerLink="/eleves">Retour à la liste</a>
+</header>
+
+@if (erreur()) {
+  <p class="banner error">{{ erreur() }}</p>
+}
+
+<form class="form" [formGroup]="form" (ngSubmit)="enregistrer()">
+  <section class="panel grid">
+    <label class="field">
+      <span>Nom</span>
+      <input formControlName="nom" />
+      @if (invalide('nom')) { <small class="invalid">Le nom est obligatoire.</small> }
+    </label>
+    <label class="field">
+      <span>Prénom</span>
+      <input formControlName="prenom" />
+      @if (invalide('prenom')) { <small class="invalid">Le prénom est obligatoire.</small> }
+    </label>
+    <label class="field">
+      <span>Date de naissance</span>
+      <input type="date" formControlName="dateNaissance" />
+      @if (invalide('dateNaissance')) { <small class="invalid">Indiquez une date de naissance passée.</small> }
+    </label>
+    <label class="field">
+      <span>Sexe</span>
+      <select formControlName="sexe">
+        <option value="FEMININ">Fille</option>
+        <option value="MASCULIN">Garçon</option>
+      </select>
+    </label>
+    <label class="field wide">
+      <span>Adresse</span>
+      <input formControlName="adresse" />
+    </label>
+    <label class="field">
+      <span>Code postal</span>
+      <input formControlName="codePostal" maxlength="5" />
+      @if (invalide('codePostal')) { <small class="invalid">5 chiffres attendus.</small> }
+    </label>
+    <label class="field">
+      <span>Ville</span>
+      <input formControlName="ville" />
+    </label>
+  </section>
+
+  <section class="panel grid">
+    <label class="field">
+      <span>Classe</span>
+      <select formControlName="classeId">
+        <option [ngValue]="null">Choisir un niveau</option>
+        @for (classe of classes(); track classe.id) {
+          <option [ngValue]="classe.id">{{ classe.code }} — {{ classe.libelle }}</option>
+        }
+      </select>
+      @if (invalide('classeId')) { <small class="invalid">Choisissez une classe.</small> }
+    </label>
+    <label class="field">
+      <span>Date d’inscription</span>
+      <input type="date" formControlName="dateInscription" />
+    </label>
+    <label class="field">
+      <span>Responsable légal</span>
+      <input formControlName="nomResponsable" />
+      @if (invalide('nomResponsable')) { <small class="invalid">Le responsable est obligatoire.</small> }
+    </label>
+    <label class="field">
+      <span>Lien</span>
+      <select formControlName="lienResponsable">
+        @for (lien of liens; track lien) {
+          <option [value]="lien">{{ lien }}</option>
+        }
+      </select>
+    </label>
+    <label class="field">
+      <span>Téléphone</span>
+      <input formControlName="telephoneResponsable" />
+      @if (invalide('telephoneResponsable')) { <small class="invalid">Le téléphone est obligatoire.</small> }
+    </label>
+    <label class="field">
+      <span>E-mail</span>
+      <input type="email" formControlName="emailResponsable" />
+      @if (invalide('emailResponsable')) { <small class="invalid">Adresse e-mail invalide.</small> }
+    </label>
+    <label class="field wide">
+      <span>Remarques</span>
+      <textarea rows="3" formControlName="remarques"></textarea>
+    </label>
+  </section>
+
+  <div class="form-actions">
+    @if (eleveId) {
+      <button class="button-danger" type="button" (click)="supprimer()">Retirer l’élève</button>
+    } @else {
+      <span></span>
+    }
+    <button class="button" type="submit" [disabled]="enregistrement()">
+      {{ enregistrement() ? 'Enregistrement…' : 'Enregistrer' }}
+    </button>
+  </div>
+</form>

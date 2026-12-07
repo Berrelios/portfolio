@@ -1,0 +1,20 @@
+<header class="page-head">
+  <div>
+    <h1>Nouveau client</h1>
+    <p class="lede">Le dossier servira à ouvrir les comptes au guichet.</p>
+  </div>
+  <a class="button-ghost" routerLink="/clients">Retour</a>
+</header>
+
+@if (erreur()) { <p class="error">{{ erreur() }}</p> }
+
+<form class="panel form" [formGroup]="form" (ngSubmit)="enregistrer()" style="max-width: 720px">
+  <label class="field"><span>Nom</span><input formControlName="nom" /></label>
+  <label class="field"><span>Prénom</span><input formControlName="prenom" /></label>
+  <label class="field"><span>Date de naissance</span><input type="date" formControlName="dateNaissance" /></label>
+  <label class="field"><span>Téléphone</span><input formControlName="telephone" /></label>
+  <label class="field"><span>E-mail</span><input formControlName="email" /></label>
+  <label class="field"><span>Adresse</span><input formControlName="adresse" /></label>
+  <label class="field"><span>Ville</span><input formControlName="ville" /></label>
+  <button class="button" type="submit">Créer le dossier</button>
+</form>

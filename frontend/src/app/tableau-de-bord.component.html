@@ -1,0 +1,29 @@
+<header class="page-head">
+  <div>
+    <h1>Effectifs de l’école</h1>
+    <p class="lede">Vue d’ensemble des cinq niveaux, du CP au CM2.</p>
+  </div>
+</header>
+
+@if (erreur()) {
+  <p class="error">{{ erreur() }}</p>
+} @else {
+  <section class="cards">
+    @for (classe of classes(); track classe.id) {
+      <a class="card {{ classe.code }}" [routerLink]="['/eleves']" [queryParams]="{ classeId: classe.id }">
+        <div class="code">{{ classe.code }}</div>
+        <p>{{ classe.libelle }}</p>
+        <div class="count">{{ classe.effectif }}</div>
+        <p>élève{{ classe.effectif > 1 ? 's' : '' }}</p>
+      </a>
+    }
+  </section>
+
+  <section class="panel summary">
+    <div>
+      <h2>{{ total() }} élèves inscrits</h2>
+      <p class="muted">Cliquez une classe pour ouvrir sa liste.</p>
+    </div>
+    <a class="button" routerLink="/eleves/nouveau">Inscrire un élève</a>
+  </section>
+}

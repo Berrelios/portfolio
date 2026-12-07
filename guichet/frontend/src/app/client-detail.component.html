@@ -1,0 +1,60 @@
+@if (client(); as personne) {
+  <header class="page-head">
+    <div>
+      <h1>{{ personne.prenom }} {{ personne.nom }}</h1>
+      <p class="lede">{{ personne.telephone }} · encours {{ euros(personne.encours) }}</p>
+    </div>
+    <a class="button-ghost" routerLink="/clients">Tous les clients</a>
+  </header>
+}
+
+@if (erreur()) { <p class="error">{{ erreur() }}</p> }
+
+<div class="grid">
+  <section>
+    <div class="comptes">
+      @for (compte of comptes(); track compte.id) {
+        <button class="compte" [class.selected]="compteSelectionne === compte.id" type="button" (click)="voir(compte)">
+          <strong>{{ compte.numero }}</strong>
+          {{ compte.intitule }}
+          <span class="badge">{{ compte.typeLibelle }} · {{ compte.taux }} %</span>
+          <p>{{ euros(compte.solde) }}</p>
+          @if (compte.decouvertAutorise > 0) {
+            <p class="muted">Découvert autorisé {{ euros(compte.decouvertAutorise) }}</p>
+          }
+        </button>
+      }
+    </div>
+    <form class="panel form" style="margin-top: 12px" (ngSubmit)="ouvrir()">
+      <h2>Ouvrir un compte</h2>
+      <label class="field">
+        <span>Type</span>
+        <select [(ngModel)]="type" name="type">
+          @for (typeCompte of types(); track typeCompte.code) {
+            <option [value]="typeCompte.code">{{ typeCompte.libelle }}</option>
+          }
+        </select>
+      </label>
+      <label class="field">
+        <span>Intitulé</span>
+        <input [(ngModel)]="intitule" name="intitule" placeholder="Facultatif" />
+      </label>
+      <button class="button" type="submit">Ouvrir</button>
+    </form>
+  </section>
+  <section class="panel table-wrap">
+    <table>
+      <thead><tr><th>Mouvement</th><th>Montant</th></tr></thead>
+      <tbody>
+        @for (operation of operations(); track operation.id) {
+          <tr>
+            <td>{{ libelleOperation(operation.type) }}<p class="muted">{{ operation.libelle }}</p></td>
+            <td>{{ euros(operation.montant) }}</td>
+          </tr>
+        } @empty {
+          <tr><td colspan="2">Aucune opération sur ce compte.</td></tr>
+        }
+      </tbody>
+    </table>
+  </section>
+</div>

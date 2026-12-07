@@ -1,0 +1,12 @@
+package fr.banque.guichet;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class GuichetApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(GuichetApplication.class, args);
+    }
+}

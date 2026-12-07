@@ -1,0 +1,48 @@
+<header class="page-head">
+  <div>
+    <h1>Opération de guichet</h1>
+    <p class="lede">Dépôt, retrait ou virement entre les comptes de l’agence.</p>
+  </div>
+</header>
+
+<form class="panel form" [formGroup]="form" (ngSubmit)="enregistrer()" style="max-width: 720px">
+  <label class="field">
+    <span>Nature</span>
+    <select formControlName="nature">
+      <option value="DEPOT">Dépôt</option>
+      <option value="RETRAIT">Retrait</option>
+      <option value="VIREMENT">Virement</option>
+    </select>
+  </label>
+  <label class="field">
+    <span>Compte</span>
+    <select formControlName="compteId">
+      <option [ngValue]="null">Choisir</option>
+      @for (compte of comptes(); track compte.id) {
+        <option [ngValue]="compte.id">{{ compte.numero }} — {{ compte.clientNom }} — {{ compte.typeLibelle }} — {{ euros(compte.solde) }}</option>
+      }
+    </select>
+  </label>
+  @if (form.controls.nature.value === 'VIREMENT') {
+    <label class="field">
+      <span>Compte destinataire</span>
+      <select formControlName="compteDestinationId">
+        <option [ngValue]="null">Choisir</option>
+        @for (compte of comptes(); track compte.id) {
+          <option [ngValue]="compte.id">{{ compte.numero }} — {{ compte.clientNom }} — {{ euros(compte.solde) }}</option>
+        }
+      </select>
+    </label>
+  }
+  <label class="field">
+    <span>Montant</span>
+    <input type="number" min="0.01" step="0.01" formControlName="montant" />
+  </label>
+  <label class="field">
+    <span>Libellé</span>
+    <input formControlName="libelle" />
+  </label>
+  @if (erreur()) { <p class="error">{{ erreur() }}</p> }
+  @if (succes()) { <p class="ok">{{ succes() }}</p> }
+  <button class="button" type="submit">Valider</button>
+</form>
